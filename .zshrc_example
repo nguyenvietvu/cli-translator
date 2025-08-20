@@ -1,0 +1,18 @@
+cli_translate() {
+    if [[ $BUFFER == @* ]]; then
+        local output
+        text=$BUFFER
+        BUFFER="⏳"
+        zle redisplay
+        output=$(python3 ~/Desktop/ai/translator.py "$text")
+        BUFFER="$output"
+        CURSOR=$#BUFFER
+        zle redisplay
+    else
+        zle .accept-line
+    fi
+}
+
+zle -N cli_translate
+bindkey '^M' cli_translate
+
